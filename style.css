@@ -1,0 +1,219 @@
+/* 1. FONT AND BODY STYLES */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #84fab0, #8fd3f4);
+    
+    /* Changed to 'block' to allow scrolling if needed */
+    display: block; 
+    min-height: 100vh;
+}
+
+/* 2. NEW NAVIGATION BAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+nav .logo {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+nav ul li a.btn-signup {
+    background-color: #fff;
+    color: #84fab0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    font-weight: 600;
+}
+nav ul li a.btn-signup:hover {
+    background-color: #f0f0f0;
+}
+
+/* 3. NEW HOMEPAGE STYLES */
+.content-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 100px;
+}
+.welcome-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+.welcome-box h1 {
+    font-size: 48px;
+    color: #333;
+    margin-bottom: 10px;
+}
+.welcome-box p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 25px;
+}
+.welcome-box .btn-primary {
+    background: linear-gradient(to right, #84fab0, #8fd3f4);
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(143, 211, 244, 0.4);
+    transition: all 0.3s ease;
+}
+.welcome-box .btn-primary:hover {
+    box-shadow: 0 8px 20px rgba(143, 211, 244, 0.6);
+    transform: translateY(-2px);
+}
+
+
+/* 4. FORM CONTAINER (Modified for centering) */
+.container {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px 40px;
+    width: 420px;
+    max-width: 90%;
+    
+    /* This centers the form on the page */
+    margin: 50px auto; 
+    
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* 5. FORM CONTROL (THE INPUT GROUPS) - NO CHANGES */
+.form-control {
+    margin-bottom: 20px;
+    position: relative;
+}
+.form-control label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+.form-control input {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #f0f0f0;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control input:focus {
+    outline: 0;
+    border-color: #8fd3f4;
+    box-shadow: 0 0 0 3px rgba(143, 211, 244, 0.3);
+}
+
+/* 6. VALIDATION ICONS - NO CHANGES */
+.form-control i {
+    position: absolute;
+    top: 45px;
+    right: 12px;
+    visibility: hidden;
+}
+.form-control .fa-check-circle { color: #2ecc71; }
+.form-control .fa-exclamation-circle { color: #e74c3c; }
+
+/* 7. ERROR AND SUCCESS STATES - NO CHANGES */
+.form-control small {
+    color: #e74c3c;
+    position: absolute;
+    bottom: -18px;
+    left: 0;
+    visibility: hidden;
+}
+.form-control.error small { visibility: visible; }
+.form-control.error .fa-exclamation-circle { visibility: visible; }
+.form-control.error input {
+    border-color: #e74c3c;
+    background-color: #fff6f6;
+}
+.form-control.success .fa-check-circle { visibility: visible; }
+.form-control.success input {
+    border-color: #2ecc71;
+    background-color: #f6fff9;
+}
+
+/* 8. SUBMIT BUTTON - NO CHANGES */
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(to right, #84fab0, #8fd3f4);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(143, 211, 244, 0.4);
+    transition: all 0.3s ease;
+}
+button[type="submit"]:hover {
+    background: linear-gradient(to left, #84fab0, #8fd3f4);
+    box-shadow: 0 8px 20px rgba(143, 211, 244, 0.6);
+    transform: translateY(-2px);
+}
+button[type="submit"]:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 3px 10px rgba(143, 211, 244, 0.4);
+}
